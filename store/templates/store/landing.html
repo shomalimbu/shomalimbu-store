@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyStore - Welcome</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; }
+
+        /* NAVBAR */
+        .navbar { background: #1a252f !important; padding: 15px 30px; }
+        .navbar-brand { color: white !important; font-weight: 800; font-size: 1.4em; }
+        .navbar-brand span { color: #3498db; }
+        .nav-link { color: rgba(255,255,255,0.85) !important; }
+        .nav-link:hover { color: white !important; }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #1a252f 0%, #2c3e50 60%, #2980b9 100%);
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: rgba(52,152,219,0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+        .hero h1 { font-size: 3.5em; font-weight: 800; line-height: 1.2; }
+        .hero p { font-size: 1.15em; opacity: 0.85; line-height: 1.8; }
+        .hero-badge {
+            background: rgba(52,152,219,0.2);
+            border: 1px solid rgba(52,152,219,0.4);
+            color: #3498db;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .hero-image {
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .hero-image i { font-size: 10em; color: rgba(255,255,255,0.3); }
+
+        /* USER CARDS */
+        .user-card {
+            border: none;
+            border-radius: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            overflow: hidden;
+        }
+        .user-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15) !important;
+            color: inherit;
+        }
+        .card-icon-box {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2em;
+        }
+        .card-top-customer { background: #27ae60; height: 6px; }
+        .card-top-seller { background: #f39c12; height: 6px; }
+        .card-top-admin { background: #e74c3c; height: 6px; }
+        .icon-customer { background: #d4edda; color: #27ae60; }
+        .icon-seller { background: #fff3cd; color: #f39c12; }
+        .icon-admin { background: #f8d7da; color: #e74c3c; }
+
+        /* FEATURES */
+        .features-section { background: #f8f9fa; }
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        /* STATS */
+        .stats-section { background: linear-gradient(135deg, #2c3e50, #3498db); }
+        .stat-number { font-size: 3em; font-weight: 800; }
+        .stat-label { opacity: 0.85; font-size: 0.95em; }
+
+        /* FOOTER */
+        .footer { background: #1a252f; }
+        .footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+        .footer a:hover { color: white; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'landing_page' %}">
+                <i class="bi bi-bag-heart-fill"></i> shomalimbu<span>Store</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'product_list' %}">
+                            <i class="bi bi-house"></i> Shop
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'about' %}">
+                            <i class="bi bi-info-circle"></i> About
+                        </a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a href="/login/" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a href="{% url 'register' %}" class="btn btn-primary btn-sm rounded-pill px-3">
+                            <i class="bi bi-person-plus"></i> Register
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero text-white">
+        <div class="container position-relative" style="z-index:1;">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-badge">
+                        <i class="bi bi-patch-check-fill"></i> The #1 Online Store in Tanzania
+                    </div>
+                    <h1 class="text-white mb-4">
+                        Shop Smarter,<br>
+                        <span style="color: #3498db;">Live Better</span>
+                    </h1>
+                    <p class="mb-4">
+                        Discover thousands of products from trusted sellers.
+                        Fast, secure and affordable shopping at your fingertips!
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="{% url 'product_list' %}" class="btn btn-success btn-lg rounded-pill px-4">
+                            <i class="bi bi-bag-fill"></i> Start Shopping
+                        </a>
+                        <a href="{% url 'register' %}" class="btn btn-outline-light btn-lg rounded-pill px-4">
+                            <i class="bi bi-person-plus"></i> Join Free
+                        </a>
+                    </div>
+                    <div class="mt-4 d-flex gap-4">
+                        <div>
+                            <strong class="text-white fs-4">500+</strong>
+                            <div style="opacity:0.7; font-size:0.85em;">Products</div>
+                        </div>
+                        <div>
+                            <strong class="text-white fs-4">100+</strong>
+                            <div style="opacity:0.7; font-size:0.85em;">Sellers</div>
+                        </div>
+                        <div>
+                            <strong class="text-white fs-4">1000+</strong>
+                            <div style="opacity:0.7; font-size:0.85em;">Customers</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mt-5 mt-lg-0">
+                    <div class="hero-image">
+                        <i class="bi bi-bag-heart"></i>
+                        <div class="row g-3 mt-3">
+                            <div class="col-6">
+                                <div class="bg-white bg-opacity-10 rounded-3 p-3 text-center">
+                                    <i class="bi bi-box-seam" style="font-size:2em; color:rgba(255,255,255,0.7);"></i>
+                                    <p class="mb-0 small mt-1" style="opacity:0.7;">Quality Products</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bg-white bg-opacity-10 rounded-3 p-3 text-center">
+                                    <i class="bi bi-shield-check" style="font-size:2em; color:rgba(255,255,255,0.7);"></i>
+                                    <p class="mb-0 small mt-1" style="opacity:0.7;">Secure Payment</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bg-white bg-opacity-10 rounded-3 p-3 text-center">
+                                    <i class="bi bi-truck" style="font-size:2em; color:rgba(255,255,255,0.7);"></i>
+                                    <p class="mb-0 small mt-1" style="opacity:0.7;">Fast Delivery</p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bg-white bg-opacity-10 rounded-3 p-3 text-center">
+                                    <i class="bi bi-headset" style="font-size:2em; color:rgba(255,255,255,0.7);"></i>
+                                    <p class="mb-0 small mt-1" style="opacity:0.7;">24/7 Support</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- USER TYPE SECTION -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold" style="color:#2c3e50;">Choose Your Account Type</h2>
+                <p class="text-muted">Select how you want to use shomalimbu Store</p>
+            </div>
+            <div class="row g-4 justify-content-center">
+
+                <!-- Customer -->
+                <div class="col-md-4">
+                    <a href="/login/?role=customer" class="user-card card shadow-sm">
+                        <div class="card-top-customer"></div>
+                        <div class="card-body text-center p-4">
+                            <div class="card-icon-box icon-customer">
+                                <i class="bi bi-person"></i>
+                            </div>
+                            <h4 class="fw-bold" style="color:#2c3e50;">Customer</h4>
+                            <p class="text-muted mb-3">Browse and buy products from our amazing sellers at great prices!</p>
+                            <ul class="list-unstyled text-start text-muted small mb-4">
+                                <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Browse all products</li>
+                                <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Add to cart and buy</li>
+                                <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Track your orders</li>
+                                <li class="mb-1"><i class="bi bi-check-circle-fill text-success me-2"></i>Leave reviews</li>
+                            </ul>
+                            <span class="btn btn-success rounded-pill w-100">
+                                Login as Customer <i class="bi bi-arrow-right ms-1"></i>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Seller -->
+                <div class="col-md-4">
+                    <a href="/login/?role=seller" class="user-card card shadow-sm">
+                        <div class="card-top-seller"></div>
+                        <div class="card-body text-center p-4">
+                            <div class="card-icon-box icon-seller">
+                                <i class="bi bi-shop"></i>
+                            </div>
+                            <h4 class="fw-bold" style="color:#2c3e50;">Seller</h4>
+                            <p class="text-muted mb-3">List your products and grow your business with thousands of customers!</p>
+                            <ul class="list-unstyled text-start text-muted small mb-4">
+                                <li class="mb-1"><i class="bi bi-check-circle-fill text-warning me-2"></i>Add your products</li>
+                                <li class="mb-1"><i class="bi bi-check-circle-fill text-warning me-2"></i>Manage inventory</li>
+                                <li class="mb-1"><i class="bi bi-check-circle-fill text-warning me-2"></i>Track your sales</li>
+                                <li class="mb-1"><i class="bi bi-check-circle-fill text-warning me-2"></i>Grow your business</li>
+                            </ul>
+                            <span class="btn btn-warning rounded-pill w-100 text-white">
+                                Login as Seller <i class="bi bi-arrow-right ms-1"></i>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Admin -->
+                <div class="col-md-4">
+                    <a href="/login/?role=admin" class="user-card card shadow-sm">
+                        <div class="card-top-admin"></div>
+                        <div class="card-body text-center p-4">
+                            <div class="card-icon-box icon-admin">
+                                <i class="bi bi-shield-lock"></i>
+                            </div>
+                            <h4 class="fw-bold" style="color:#2c3e50;">Admin</h4>
+                            <p class="text-muted mb-3">Manage the entire store, users, products and categories from one place!</p>
+                            <ul class="list-unstyled text-start text-muted small mb-4">
+                                <li class="mb-1"><i class="bi bi-check-circle-fill text-danger me-2"></i>Manage all users</li>
+                                <li class="mb-1"><i class="bi bi-check-circle-fill text-danger me-2"></i>Manage all products</li>
+                                <li class="mb-1"><i class="bi bi-check-circle-fill text-danger me-2"></i>View store stats</li>
+                                <li class="mb-1"><i class="bi bi-check-circle-fill text-danger me-2"></i>Full store control</li>
+                            </ul>
+                            <span class="btn btn-danger rounded-pill w-100">
+                                Login as Admin <i class="bi bi-arrow-right ms-1"></i>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold" style="color:#2c3e50;">Why Choose shomalimbuStore?</h2>
+                <p class="text-muted">We offer the best experience for everyone</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100 p-3">
+                        <div class="feature-icon bg-primary bg-opacity-10 text-primary">
+                            <i class="bi bi-lightning-charge"></i>
+                        </div>
+                        <h5 class="fw-bold" style="color:#2c3e50;">Fast and Easy</h5>
+                        <p class="text-muted">Simple and intuitive shopping experience designed for everyone.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100 p-3">
+                        <div class="feature-icon bg-success bg-opacity-10 text-success">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h5 class="fw-bold" style="color:#2c3e50;">Secure and Safe</h5>
+                        <p class="text-muted">Your data and transactions are always protected and secure.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100 p-3">
+                        <div class="feature-icon bg-warning bg-opacity-10 text-warning">
+                            <i class="bi bi-tags"></i>
+                        </div>
+                        <h5 class="fw-bold" style="color:#2c3e50;">Best Prices</h5>
+                        <p class="text-muted">Amazing deals and discounts on thousands of products every day.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100 p-3">
+                        <div class="feature-icon bg-danger bg-opacity-10 text-danger">
+                            <i class="bi bi-box-seam"></i>
+                        </div>
+                        <h5 class="fw-bold" style="color:#2c3e50;">Quality Products</h5>
+                        <p class="text-muted">All products are verified and quality checked before listing.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100 p-3">
+                        <div class="feature-icon bg-info bg-opacity-10 text-info">
+                            <i class="bi bi-shop"></i>
+                        </div>
+                        <h5 class="fw-bold" style="color:#2c3e50;">Trusted Sellers</h5>
+                        <p class="text-muted">Buy from verified and trusted sellers with great reviews.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100 p-3">
+                        <div class="feature-icon bg-secondary bg-opacity-10 text-secondary">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <h5 class="fw-bold" style="color:#2c3e50;">Mobile Friendly</h5>
+                        <p class="text-muted">Shop from any device — phone, tablet or computer!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats-section py-5 text-white">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-md-3">
+                    <i class="bi bi-box-seam" style="font-size:2.5em; opacity:0.7;"></i>
+                    <div class="stat-number mt-2">500+</div>
+                    <div class="stat-label">Products Listed</div>
+                </div>
+                <div class="col-md-3">
+                    <i class="bi bi-shop" style="font-size:2.5em; opacity:0.7;"></i>
+                    <div class="stat-number mt-2">100+</div>
+                    <div class="stat-label">Active Sellers</div>
+                </div>
+                <div class="col-md-3">
+                    <i class="bi bi-people" style="font-size:2.5em; opacity:0.7;"></i>
+                    <div class="stat-number mt-2">1000+</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="col-md-3">
+                    <i class="bi bi-tag" style="font-size:2.5em; opacity:0.7;"></i>
+                    <div class="stat-number mt-2">50+</div>
+                    <div class="stat-label">Categories</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer py-4 text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold">
+                        <i class="bi bi-bag-heart-fill text-primary"></i> shomalimbu store
+                    </h5>
+                    <p style="opacity:0.7; font-size:0.9em;">
+                        Your one-stop shop for everything you need at amazing prices.
+                    </p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-1"><a href="{% url 'product_list' %}"><i class="bi bi-house me-1"></i> Shop</a></li>
+                        <li class="mb-1"><a href="{% url 'about' %}"><i class="bi bi-info-circle me-1"></i> About Us</a></li>
+                        <li class="mb-1"><a href="{% url 'register' %}"><i class="bi bi-person-plus me-1"></i> Register</a></li>
+                        <li class="mb-1"><a href="/login/"><i class="bi bi-box-arrow-in-right me-1"></i> Login</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h6 class="fw-bold">Account Types</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-1"><a href="/login/?role=customer"><i class="bi bi-person me-1"></i> Customer Login</a></li>
+                        <li class="mb-1"><a href="/login/?role=seller"><i class="bi bi-shop me-1"></i> Seller Login</a></li>
+                        <li class="mb-1"><a href="/login/?role=admin"><i class="bi bi-shield-lock me-1"></i> Admin Login</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.2);">
+            <p class="text-center mb-0" style="opacity:0.6; font-size:0.85em;">
+                &copy; 2026 shomalimbuStore. Built with Django and Python.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

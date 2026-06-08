@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Shomalimbu Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px 0;
+        }
+        .register-wrapper {
+            width: 100%;
+            max-width: 460px;
+            padding: 20px;
+        }
+        .register-card {
+            background: linear-gradient(135deg, #1a252f 0%, #2c3e50 50%, #2980b9 100%);
+            border-radius: 25px;
+            padding: 45px 40px;
+            box-shadow: 0 25px 60px rgba(26,37,47,0.3);
+            border: none;
+            color: white;
+        }
+        .store-logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo-icon {
+            width: 75px;
+            height: 75px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 2.2em;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+        .store-name {
+            font-weight: 800;
+            font-size: 1.6em;
+            color: white;
+            margin-bottom: 3px;
+        }
+        .store-tagline {
+            color: rgba(255,255,255,0.65);
+            font-size: 0.82em;
+        }
+        .card-divider {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            margin: 20px 0;
+        }
+        .form-label {
+            color: rgba(255,255,255,0.8);
+            font-weight: 600;
+            font-size: 0.82em;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 6px;
+        }
+        .input-group-text {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-right: none;
+            border-radius: 10px 0 0 10px;
+            color: rgba(255,255,255,0.7);
+            padding: 12px 15px;
+        }
+        .form-control {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-left: none;
+            border-radius: 0 10px 10px 0;
+            padding: 12px 15px;
+            font-size: 0.95em;
+            color: white;
+            transition: all 0.2s;
+        }
+        .form-control::placeholder { color: rgba(255,255,255,0.4); }
+        .form-control:focus {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.5);
+            box-shadow: none;
+            color: white;
+        }
+        .input-group:focus-within .input-group-text {
+            border-color: rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.15);
+        }
+        .error-list {
+            background: rgba(231,76,60,0.2);
+            border: 1px solid rgba(231,76,60,0.4);
+            border-radius: 8px;
+            color: #ff8a80;
+            font-size: 0.82em;
+            padding: 8px 12px;
+            margin-top: 6px;
+            list-style: none;
+        }
+        .helptext {
+            color: rgba(255,255,255,0.45);
+            font-size: 0.78em;
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+        .btn-register {
+            background: white;
+            color: #1a252f;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 1em;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: all 0.2s;
+            width: 100%;
+            cursor: pointer;
+        }
+        .btn-register:hover {
+            background: rgba(255,255,255,0.9);
+            transform: translateY(-1px);
+            color: #1a252f;
+        }
+        .or-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.82em;
+            margin: 20px 0;
+        }
+        .or-divider::before, .or-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.15);
+        }
+        .btn-login {
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+            border-radius: 10px;
+            padding: 11px 30px;
+            font-weight: 600;
+            font-size: 0.92em;
+            transition: all 0.2s;
+            width: 100%;
+            background: transparent;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+        .btn-login:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: white;
+            color: white;
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .back-link a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.82em;
+            transition: color 0.2s;
+        }
+        .back-link a:hover { color: white; }
+        .login-text {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.88em;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="register-wrapper">
+        <div class="register-card">
+
+            <!-- LOGO INSIDE CARD -->
+            <div class="store-logo">
+                <div class="logo-icon">
+                    <i class="bi bi-bag-heart-fill"></i>
+                </div>
+                <div class="store-name">Shomalimbu Store</div>
+                <div class="store-tagline">Create your free account today</div>
+            </div>
+
+            <hr class="card-divider">
+
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="role" value="customer">
+
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-person"></i>
+                        </span>
+                        <input type="text"
+                               name="username"
+                               class="form-control"
+                               placeholder="Enter your username"
+                               required>
+                    </div>
+                    {% if form.username.errors %}
+                        <ul class="error-list">
+                            {% for error in form.username.errors %}
+                                <li><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-lock"></i>
+                        </span>
+                        <input type="password"
+                               name="password1"
+                               class="form-control"
+                               placeholder="Enter your password"
+                               required>
+                    </div>
+                    {% if form.password1.errors %}
+                        <ul class="error-list">
+                            {% for error in form.password1.errors %}
+                                <li><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                    <div class="helptext">
+                        Min 8 characters. Cannot be entirely numeric.
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Confirm Password</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-lock-fill"></i>
+                        </span>
+                        <input type="password"
+                               name="password2"
+                               class="form-control"
+                               placeholder="Confirm your password"
+                               required>
+                    </div>
+                    {% if form.password2.errors %}
+                        <ul class="error-list">
+                            {% for error in form.password2.errors %}
+                                <li><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="btn-register">
+                    <i class="bi bi-person-check me-2"></i> Create Account
+                </button>
+            </form>
+
+            <div class="or-divider">or</div>
+
+            <div class="login-text">Already have an account?</div>
+            <a href="/login/" class="btn-login">
+                <i class="bi bi-box-arrow-in-right me-1"></i> Login
+            </a>
+
+            <div class="back-link">
+                <a href="{% url 'landing_page' %}">
+                    <i class="bi bi-arrow-left me-1"></i> Back to Home
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
